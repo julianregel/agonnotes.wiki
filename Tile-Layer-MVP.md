@@ -1,14 +1,18 @@
 # Tile Layer MVP
 
-This experiment implements a tile mode in the Agon Light's VDP. It builds on the [Enhanced Screen Modes](https://github.com/julianregel/agonnotes/wiki/Enhanced-Screen-Modes).
+This experiment implements a tile layer in the Agon Light's VDP. It builds on the [Enhanced Screen Modes](https://github.com/julianregel/agonnotes/wiki/Enhanced-Screen-Modes) work.
 
 ## The need for a tile mode
 
-The 8bit computer and console systems of the 1980s generated their graphics in one of two ways: Per-pixel addressing using a frame buffer, or character-based graphics using tiles. While per-pixel addressing is the most flexible option, it is memory hungry and is typically very demanding on the CPU (since it has to update every pixel). In contrast, character-based systems could change an entire tile by simply setting a different byte in memory.
+The 8bit computer and console systems of the 1980s generated their graphics in one of two ways: Per-pixel addressing using a frame buffer, or character-based graphics using tiles. While per-pixel addressing is the most flexible option, it is memory hungry and is typically very demanding on the CPU (since it has to update every pixel). In contrast, character-based systems were less flexible but could change an entire tile by simply setting a different byte in memory.
 
-The Agon Light comprises of two subsystems: the CPU system, based on the eZ80, and the VDP system, based on the ESP32. Communication between the two systems is via a serial interface. While both subsystems are much faster than the 8bit systems of the 80s, it still faces some of the same constraints. The serial link is not fast enough to allow the CPU to push graphics data by directly manipulating video memory.
+The Agon Light comprises of two subsystems: the CPU system, based on the eZ80, and the VDP system, based on the ESP32. Communication between the two systems is via a serial interface. While both subsystems are much faster than the 8bit systems of the 1980s, it still faces some of the same constraints: The serial link is not fast enough to allow the CPU to push graphics data by directly manipulating video memory.
 
-This experiment creates a tile layer function within the VDP code running on the ESP32. 
+This experiment creates a tile layer function within the VDP code running on the ESP32, effectively bypassing the serial link bandwidth limitation.
+
+## Agon Light Graphics
+
+The Agon Light VDP uses a frame buffer to draw the screen. Multiple modes are supported, but for this experiment, a 320x240 resolution in 16 colours at 60Hz with double buffering was chosen. This gives a higher resolution than other 8bit systems and square pixels. Future plans are to increase the colour count to support all 64 colours, but this may need extra work to get it working with the limited RAM available to the ESP32.
 
 ## Influences
 
@@ -21,9 +25,7 @@ The Nintendo Entertainment System (NES) and Sega Master System (SMS) are two exa
 | Colour Palette | 56 | 64 | 64
 | Colours per Tile | 3 + Transparent | 15 + Transparent | 16 + Transparent
 
-## Agon Light Graphics
 
-The Agon Light VDP uses a frame buffer to draw the screen. Multiple modes are supported, but for this experiment, a 320x240 resolution in 16 colours at 60Hz with double buffering was chosen. This gives a higher resolution than other 8bit systems and square pixels. Future plans are to increase the colour count to support all 64 colours, but this may need extra work to get it working with the limited RAM available to the ESP32.
 
 
 ## Tile Layer
