@@ -1,12 +1,14 @@
 # Tile Layer MVP
 
-This experiment implements a tile mode in the Agon Light's VDP. It builds on the Enhanced Screen Modes work.
+This experiment implements a tile mode in the Agon Light's VDP. It builds on the [Enhanced Screen Modes](https://github.com/julianregel/agonnotes/wiki/Enhanced-Screen-Modes).
 
 ## The need for a tile mode
 
-The 8bit computer and console systems of the 1980s generated their graphics in one of two ways: Per-pixel addressing using a frame buffer, or character-based graphics using tiles.
+The 8bit computer and console systems of the 1980s generated their graphics in one of two ways: Per-pixel addressing using a frame buffer, or character-based graphics using tiles. While per-pixel addressing is the most flexible option, it is memory hungry and is typically very demanding on the CPU (since it has to update every pixel). In contrast, character-based systems could change an entire tile by simply setting a different byte in memory.
 
-The Agon Light comprises of two subsystems: the CPU system, based on the eZ80, and the VDP system, based on the ESP32. Communication between the two systems is via a serial interface. This is not fast enough to allow the CPU to push graphics data by directly manipulating video memory.
+The Agon Light comprises of two subsystems: the CPU system, based on the eZ80, and the VDP system, based on the ESP32. Communication between the two systems is via a serial interface. While both subsystems are much faster than the 8bit systems of the 80s, it still faces some of the same constraints. The serial link is not fast enough to allow the CPU to push graphics data by directly manipulating video memory.
+
+This experiment creates a tile layer function within the VDP code running on the ESP32. 
 
 ## Influences
 
@@ -30,6 +32,8 @@ The Tile Layer is implemented as a function within the VDP that, when called, pa
 
 The format of each 8x8 pixel tile is the same as that provided by the FabGL library: RGBA8888. This is not ideal as it takes four bytes for every pixel(!). 
 
+### Tile Layer Properties
+
 The Tile Layer itself has a number of parameters that can be configured:
 
 - Start X Position
@@ -37,7 +41,52 @@ The Tile Layer itself has a number of parameters that can be configured:
 - X Offset
 - Y Offset
 
-The Start X and Y Position parameters specify the column and row to start drawing from. The X and Y Offset parameters shifts the starting position by 1-7 pixels.  
+The Start X and Y Position parameters specify the column and row to start drawing from. If the end of the array is reached, it wraps to the beginning. The X and Y Offset parameters shifts the starting position by 1-7 pixels, facilitating per-pixel positioning of the tile layer. 
+
+For example, the process of scrolling the screen from left to right requires incrementing the Start X Position and then setting the X Offset to 7. On the next redraw call, the X Offset is decremented to 6 and the screen is drawn. This repeats until X Offset is zero, at which point Start X Position is incremented and the process repeats.
 
 
 ## Border Control
+
+The side effect of the layer scrolling as described above is that the far left column of tiles jumps when a tile suddenly disappears when scrolled off screen in order to make room for the new column. To counter this, a border function has been implemented that draws an 8 pixel high/wide border around the screen.
+
+The implementation of the border means that although there are 40 horizontal tiles by 30 vertical tiles, at least one complete column and row will remain unseen. This can then be updated by the programmer with the upcoming column or row.
+
+
+## VDU Commands
+
+If the above VDP functions can be thought of as being functionality implemented within a PPU or VDP graphics chip, then an interface to the chip is required. This is achieved by adding new parameters to the VDU command that provides the following features:
+
+| VDU Command | Description |
+|---|---|
+| VDU 23,0,194,0 | Initialise/Reset Tile Layer
+| VDU 23,0,194,1 | Set Layer Properties
+| VDU 23,0,194,2 | Set Tile Properties
+| VDU 23,0,194,3 | Draw Layer
+| VDU 23,0,196,0 | Set Border Colour
+| VDU 23,0,196,1 | Draw Border
+
+VDU 23,0 is used for CRTC control on the BBC Micro (and sets the 6845 CRTC registers) and performs a similar function ("System Commands") on the Agon Light. The new VDU extensions can be seen as setting registers within the VDP.
+
+This can be setup in BBC BASIC using the following commands:
+
+```
+REM Initialise Layer
+VDU 23,0,194,0,0
+REM Set border colour to red
+VDU 23,0,196,0,255,0,0
+REM Set Layer to default X,Y positions with no offsets
+VDU 23,0,194,1,0,0,0,0,0
+REM Update pattern table with tile id 1 at screen pixel position 160x120
+VDU 23,0,194,2,160,120,1,0
+REM Draw the tile layer
+VDU 23,0,194,3,0
+REM Draw the border
+VDU 23,0,196,1
+```
+
+## Future Plans
+
+* Support for 64 colour graphics modes
+* Support for RGBA2222 instead of RGBA8888
+* Other features that the observant may be able to deduce from what's already written here... :-)
