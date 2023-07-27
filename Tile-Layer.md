@@ -4,7 +4,7 @@ This experiment implements a tile layer in the Agon Light's VDP. It builds on th
 
 ## The need for a tile mode
 
-The 8bit computer and console systems of the 1980s generated their graphics in one of two ways: Per-pixel addressing using a frame buffer, or character-based graphics using tiles, usually processed at display time using a line buffer. While per-pixel addressing is the most flexible option, it is memory hungry and is typically very demanding on the CPU (since it has to update individual pixels). In contrast, character-based systems were less flexible but could change an entire tile by simply setting a different byte in memory.
+The 8bit computer and console systems of the 1980s generated their graphics in one of two ways: Per-pixel addressing using a frame buffer, or character-based graphics using tiles, processed at display time using a line buffer. While per-pixel addressing is the most flexible option, it is memory hungry and is typically very demanding on the CPU (since it has to update individual pixels). In contrast, character-based systems were less flexible but could change an entire tile by simply setting a different byte in memory.
 
 The Agon Light comprises of two subsystems: the CPU system, based on the eZ80, and the VDP system, based on the ESP32. Communication between the two systems is via a serial interface. While both subsystems are much faster than the 8bit systems of the 1980s, it still faces some of the same constraints: The serial link is not fast enough to allow the CPU to push graphics data by directly manipulating video memory, nor can it directly address it.
 
