@@ -34,7 +34,7 @@ More recently, the Spectrum Next computer enhances the original ZX Spectrum's "U
 
 ## Tile Layer
 
-The [Tile Layer](https://www.youtube.com/watch?v=f0zfG4VSkyI) is implemented as a function within the VDP that, when called, parses the pattern name table and draws each tile into the frame buffer as an 8x8 bitmap. To do this, the VDP stores a 40x30 byte array ("layer"). The value of each array element is the "Tile Id", pointing to one of 256 different tiles. Tiles with an ID of 255 are treated as transparent and not drawn.
+The [Tile Layer](https://www.youtube.com/watch?v=f0zfG4VSkyI) is implemented as a function within the VDP that, when called, parses a pattern name table and draws each tile into the frame buffer as an 8x8 bitmap. To do this, the VDP stores a 40x30 byte array ("layer"). The value of each array element is the "Tile Id", pointing to one of 256 different tiles. Tiles with an ID of 255 are treated as transparent and not drawn.
 
 The format of each 8x8 pixel tile is the same as that provided by the FabGL library: RGBA8888. This is not ideal as it takes four bytes for every pixel(!). 
 
@@ -62,16 +62,16 @@ The implementation of the border means that although there are 40 horizontal til
 
 ## Execution
 
-Unlike the original 8bit systems that supported tile maps, the layer display is not a "fire-and-forget" operation on the Agon Light. It must be triggered by the programmer as part of the main loop:
+Unlike the original 8bit systems that supported tile maps, the layer display is not a "fire-and-forget" operation on the Agon Light. It must be triggered by the programmer as part of the main loop. For example:
 
 - Clear buffer
 - Set background colour (optional)
-- Draw layer
+- Draw tile layer
 - Draw other graphics, sprites, text etc.
 - Draw the border
 - Swap frame buffers 
 
-This overhead does bring with it some flexibility: Although the above loop shows sprites and text being drawn on top of the layer, it is also possible to display the layer on top of existing graphics and text, simply by changing the order in which the drawing commands are executed. 
+This overhead does bring with it some flexibility: Although the above loop would draw sprites and text on top of the layer, it is also possible to display the layer on top of existing graphics and text, simply by changing the order in which the drawing commands are executed. 
 
 ## VDU Commands
 
@@ -88,7 +88,7 @@ If the above VDP functions can be thought of as being functionality implemented 
 
 VDU 23,0 is used for CRTC control on the BBC Micro (and sets the 6845 CRTC registers) and performs a similar function ("System Commands") on the Agon Light. The new VDU extensions can be seen as setting registers within the VDP.
 
-This can be setup in BBC BASIC using the following commands (the code to upload the bitmaps for the tiles, and the population of the entire tile array is not shown for brevity) :
+This can be setup in BBC BASIC using the following commands (the code to upload the bitmaps for the tiles, and the population of the entire tile array is not shown for brevity):
 
 ```
 REM Initialise Layer
@@ -105,8 +105,7 @@ REM Draw the border
 VDU 23,0,196,1
 ```
 
-
-
+As this implementation uses the VDU system, it is not limited to BASIC programs and can be called by other languages on the eZ80.
 
 ## Future Plans
 
