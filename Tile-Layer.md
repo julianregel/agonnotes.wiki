@@ -1,4 +1,4 @@
-# Tile Layer MVP
+# Tile Layer
 
 This experiment implements a tile layer in the Agon Light's VDP. It builds on the [Enhanced Screen Modes](https://github.com/julianregel/agonnotes/wiki/Enhanced-Screen-Modes) work.
 
