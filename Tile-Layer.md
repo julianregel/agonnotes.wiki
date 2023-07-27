@@ -110,6 +110,10 @@ VDU 23,0,196,1
 
 ## Future Plans
 
+This is only a first step in the tile layer experiment. Future additions include:
+
 * Support for 64 colour graphics modes
 * Support for RGBA2222 instead of RGBA8888
 * Other features that the observant may be able to deduce from what's already written here... :-)
+
+None of this work is guaranteed to be adopted into the official Quark VDP code, but provides an insight into what might be possible on the Agon Light.
