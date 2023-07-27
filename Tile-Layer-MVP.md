@@ -28,14 +28,15 @@ The Nintendo Entertainment System (NES) and Sega Master System (SMS) are two exa
 
 As the above illustrates, all three systems adopt a tile size of 8x8 pixels. The Agon Light runs at a higher resolution and provides a bigger colour palette and supports more colours per tile than the NES. The SMS palette is identical to the Agon Light (6bits) and can use up to 15 colours per tile. However, these can be chosen from one of two 16 colour tables. All three systems support a single tile layer.
 
+More recently, the Spectrum Next computer enhances the original ZX Spectrum's "ULA" graphics with the addition of Layer 2 (bitmap) and Layer 3 (tilemap) options. These are largely independent from the regular display but can be displayed over or under the traditional Spectrum graphics.
 
 ## Tile Layer
 
-The Tile Layer is implemented as a function within the VDP that, when called, parses the pattern table and draws each tile into the frame buffer as an 8x8 bitmap. To do this, the VDP stores a 40x30 byte array ("layer"). The value of each array element is the "Tile Id", pointing to one of 256 different tiles. Tiles with an ID of 255 are treated as transparent and not drawn.
+The Tile Layer is implemented as a function within the VDP that, when called, parses the pattern name table and draws each tile into the frame buffer as an 8x8 bitmap. To do this, the VDP stores a 40x30 byte array ("layer"). The value of each array element is the "Tile Id", pointing to one of 256 different tiles. Tiles with an ID of 255 are treated as transparent and not drawn.
 
 The format of each 8x8 pixel tile is the same as that provided by the FabGL library: RGBA8888. This is not ideal as it takes four bytes for every pixel(!). 
 
-In order to draw the tile layer, the VDP draws up to 1200 8x8 bitmaps. 
+In order to draw the tile layer, the VDP draws up to 1200 8x8 bitmaps per frame. 
 
 ### Tile Layer Properties
 
