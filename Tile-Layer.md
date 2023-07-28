@@ -23,7 +23,7 @@ The Nintendo Entertainment System (NES) and Sega Master System (SMS) are two exa
 | Number of Addressable Tiles | 256 | 512 | 256
 | Tile Flip X/Y | No | Yes | No
 
-As the above illustrates, all three systems adopt a tile size of 8x8 pixels. The Agon Light runs at a higher resolution and provides a bigger colour palette and supports more colours per tile than the NES. The SMS colours are identical to the Agon Light and can use up to 15 colours per tile. However, these can be chosen from one of two 16 colour palettes. All three systems support a single tile layer.
+As the above illustrates, all three systems adopt a tile size of 8x8 pixels. The Agon Light runs at a higher resolution and provides a bigger colour palette and supports more colours per tile than the NES. The SMS colours are identical to the Agon Light and can use up to 15 colours per tile. However, these can be chosen from one of two 16 colour palettes. All three systems support a single tile layer. The SMS can address more tiles and supports flipping a tile by X or Y.
 
 Another influence was the graphics approach taken by the Atari Lynx, and later expanded by the 3DO console. From a software perspective, these systems had the concept of sprites (called cels in the 3DO), but from a hardware perspective, instead of drawing sprites to a line buffer at display time, the Lynx would work through this list of these objects and paint them into a frame buffer. The 3DO extended this approach further by supporting a background layer that could be rapidly drawn to the frame buffer before the cel (sprites) are drawn on top. While more CPU and memory intensive, it was not subject to constraints such as a maximum number of sprites per scanline.
 
