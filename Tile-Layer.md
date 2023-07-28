@@ -19,7 +19,7 @@ The Agon Light VDP uses a frame buffer to draw the screen. Multiple modes are su
 The Nintendo Entertainment System (NES) and Sega Master System (SMS) are two examples of 8bit systems that support tile based graphics. These systems were chosen as the "benchmark" against which the Agon Light's tile implementation was compared. Both systems were able to generate impressive graphics (for the time) and so aim was to create a system that would at least match those capabilities.
 
 | Specification | NES | SMS | Agon Light |
-|---|---|---|---|
+|---|:-:|:-:|:-:|
 | Tile Size | 8x8 | 8x8 | 8x8 |
 | Resolution | 256x240 | 256x240 | 320x240 |
 | Colour Palette | 56 | 64 | 64
