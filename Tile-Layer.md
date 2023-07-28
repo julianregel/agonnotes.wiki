@@ -27,7 +27,7 @@ As the above illustrates, all three systems adopt a tile size of 8x8 pixels. The
 
 Another influence was the graphics approach taken by the Atari Lynx, and later expanded by the 3DO console. From a software perspective, these systems had the concept of sprites (called cels in the 3DO), but from a hardware perspective, instead of drawing sprites to a line buffer at display time, the Lynx would work through this list of these objects and paint them into a frame buffer. The 3DO extended this approach further by supporting a background layer that could be rapidly drawn to the frame buffer before the cel (sprites) are drawn on top. While more CPU and memory intensive, it was not subject to constraints such as a maximum number of sprites per scanline.
 
-More recently, the Spectrum Next computer enhances the original ZX Spectrum's "ULA" graphics with the addition of "Layer 2" (bitmap) and "Layer 3" (tilemap) options. These are largely independent from the regular display but can be displayed over or under the traditional Spectrum graphics.
+More recently, the Spectrum Next computer enhances the original ZX Spectrum's "ULA" graphics with the addition of "Layer 2" (bitmap) and "Layer 3" (tilemap) options. These can be displayed over or under the traditional Spectrum graphics.
 
 ## Agon Light Graphics
 
