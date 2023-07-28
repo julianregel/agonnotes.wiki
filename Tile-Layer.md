@@ -2,15 +2,17 @@
 
 This experiment implements a tile layer in the Agon Light's VDP. It builds on the [Enhanced Screen Modes](https://github.com/julianregel/agonnotes/wiki/Enhanced-Screen-Modes) work documented elsewhere.
 
-## The need for a tile mode
+## Background: The need for a tile layer
 
-The 8bit computer and console systems of the 1980s generated their graphics in one of two ways: Per-pixel addressing using a frame buffer, or character-based graphics using tiles, processed at display time using a line buffer. While per-pixel addressing is the most flexible option, it is memory hungry and is typically very demanding on the CPU (since it has to update individual pixels). In contrast, character-based systems were less flexible but could change an entire tile by simply setting a different byte in memory.
+The 8bit computer and console systems of the 1980s generated their graphics in one of two ways: Per-pixel addressing using a frame buffer, or character-based (tile) graphics, processed at display time, typically using a line buffer. While per-pixel addressing is the most flexible option allowing the value of any individual pixel on screen to be set, it is memory hungry and is typically very demanding on the CPU. In contrast, character-based systems were less flexible but could change an entire tile by simply setting a different byte in memory.
+
+As a result of the CPU and memory savings that character-based systems afforded, it became very common for early systems to support this approach to graphics. In doing so, it also facilitated many of the 2D game genres common of the era: platform games, shoot 'em ups, etc. Regardless of the actual technical implementation, the ability to describe the screen in terms of characters tiles is therefore useful for many type of games and applications.
+
+## Agon Light Graphics
 
 The Agon Light comprises of two subsystems: the CPU system, based on the eZ80, and the VDP system, based on the ESP32. Communication between the two systems is via a serial interface. While both subsystems are much faster than the 8bit systems of the 1980s, it still faces some of the same constraints: The serial link is not fast enough to allow the CPU to push graphics data by directly manipulating video memory, nor can it directly address it.
 
-This experiment creates a tile layer function within the VDP code running on the ESP32, effectively bypassing the serial link bandwidth limitation.
-
-## Agon Light Graphics
+This experiment creates a tile layer function within the VDP code running on the ESP32, which is controlled using a small set of commands from the eZ80, effectively bypassing the serial link bandwidth limitation.
 
 The Agon Light VDP uses a frame buffer to draw the screen. Multiple modes are supported, but for this experiment, a 320x240 resolution in 16 colours at 60Hz with double buffering was chosen. This gives a square pixel display in a higher resolution than traditional 8bit systems. Future plans are to increase the colour count to support all 64 colours, but this may need extra work to get it working with the limited RAM available to the ESP32.
 
@@ -22,15 +24,18 @@ The Nintendo Entertainment System (NES) and Sega Master System (SMS) are two exa
 |---|:-:|:-:|:-:|
 | Tile Size | 8x8 | 8x8 | 8x8 |
 | Resolution | 256x240 | 256x240 | 320x240 |
-| Colour Palette | 56 | 64 | 64
+| Total Colours | 56 | 64 | 64
+| Colour Palettes for Tiles | 4 x 4 colour | 2 x 16 colour | 1 x 16 colour
 | Colours per Tile | 3 + Transparent | 15 + Transparent | 16 + Transparent
-| Tile Layers | 1 | 1 | 1 |
+| Number of Tile Layers | 1 | 1 | 1 |
 
 As the above illustrates, all three systems adopt a tile size of 8x8 pixels. The Agon Light runs at a higher resolution and provides a bigger colour palette and supports more colours per tile than the NES. The SMS palette is identical to the Agon Light (6bits) and can use up to 15 colours per tile. However, these can be chosen from one of two 16 colour tables. All three systems support a single tile layer.
 
-Another influence was the graphics approach taken by the Atari Lynx, and later expanded by the 3DO console. From a software perspective, these systems had the concept of sprites (called cels in the 3DO), but from a hardware perspective, they were a list of 2D graphical objects that were blitted to a frame buffer. To draw the screen, the Lynx would work through a list of these objects and paint them into the frame buffer. The 3DO extended this approach further by supporting a background layer that could be quickly drawn to the frame buffer before the cel (sprites) are drawn on top.
+Another influence was the graphics approach taken by the Atari Lynx, and later expanded by the 3DO console. From a software perspective, these systems had the concept of sprites (called cels in the 3DO), but from a hardware perspective, instead of drawing sprites to a line buffer at display time, the Lynx would work through this list of these objects and paint them into a frame buffer. The 3DO extended this approach further by supporting a background layer that could be rapidly drawn to the frame buffer before the cel (sprites) are drawn on top. While more CPU and memory intensive, it was not subject to constraints such as a maximum number of sprites per scanline.
 
-More recently, the Spectrum Next computer enhances the original ZX Spectrum's "ULA" graphics with the addition of Layer 2 (bitmap) and Layer 3 (tilemap) options. These are largely independent from the regular display but can be displayed over or under the traditional Spectrum graphics.
+More recently, the Spectrum Next computer enhances the original ZX Spectrum's "ULA" graphics with the addition of "Layer 2" (bitmap) and "Layer 3" (tilemap) options. These are largely independent from the regular display but can be displayed over or under the traditional Spectrum graphics.
+
+
 
 ## Tile Layer
 
