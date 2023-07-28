@@ -56,7 +56,7 @@ The Tile Layer itself has a number of parameters that can be configured:
 
 The Start X and Y Position parameters specify the column and row to start drawing from. If the end of the array is reached, it wraps to the beginning. The X and Y Offset parameters shifts the starting position by 1-7 pixels, facilitating per-pixel positioning of the tile layer. 
 
-For example, the process of scrolling the screen from left to right requires incrementing the Start X Position and then setting the X Offset to 7. On the next redraw call, the X Offset is decremented to 6 and the screen is drawn. This repeats until X Offset is zero, at which point Start X Position is incremented and the process repeats.
+For example, the process of scrolling the screen from right to left requires incrementing the Start X Position and then setting the X Offset to 7. On the next redraw call, the X Offset is decremented to 6 and the screen is drawn. This repeats until X Offset is zero, at which point Start X Position is incremented and the process repeats.
 
 
 ## Border Control
@@ -67,7 +67,7 @@ The implementation of the border means that although there are 40 horizontal til
 
 ## Execution
 
-Unlike the original 8bit systems that supported tile maps, the layer display is not a "fire-and-forget" operation on the Agon Light. It must be triggered by the programmer as part of the main loop. For example:
+Unlike the original 8bit systems that supported tile maps, the layer display is not a "fire-and-forget" operation on the Agon Light. Updates  must be triggered by the programmer as part of the main loop. For example:
 
 - Clear buffer
 - Set background colour (optional)
@@ -91,7 +91,7 @@ If the above VDP functions can be thought of as being functionality implemented 
 | VDU 23,0,196,0 | Set Border Colour
 | VDU 23,0,196,1 | Draw Border
 
-VDU 23,0 is used for CRTC control on the BBC Micro (and sets the 6845 CRTC registers) and performs a similar function ("System Commands") on the Agon Light. The new VDU extensions can be seen as setting registers within the VDP.
+VDU 23,0 is used for CRTC control on the BBC Micro (and sets the 6845 CRTC registers) and performs a similar function ("System Commands") on the Agon Light. From the programmer's perspective, the new VDU extensions can be seen as setting registers within the VDP.
 
 This can be setup in BBC BASIC using the following commands (the code to upload the bitmaps for the tiles, and the population of the entire tile array is not shown for brevity):
 
