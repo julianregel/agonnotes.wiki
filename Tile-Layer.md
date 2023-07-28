@@ -102,8 +102,8 @@ REM Set border colour to red
 VDU 23,0,196,0,255,0,0
 REM Set Layer to default X,Y positions with no offsets
 VDU 23,0,194,1,0,0,0,0,0
-REM Update pattern table with tile id 1 at screen pixel position 160x120
-VDU 23,0,194,2,0,160,120,1,0
+REM Update pattern table with tile id 1 into column 10, row 20
+VDU 23,0,194,2,0,10,20,1,0
 REM Draw the tile layer
 VDU 23,0,194,3,0
 REM Draw the border
