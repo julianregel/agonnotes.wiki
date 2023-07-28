@@ -10,7 +10,7 @@ As a result of the CPU and memory savings that character-based systems afforded,
 
 ## Influences
 
-The Nintendo Entertainment System (NES) and Sega Master System (SMS) are two examples of 8bit systems that support tile based graphics. These systems were chosen as the "benchmark" against which the Agon Light's tile implementation was compared. Both systems were able to generate impressive graphics (for the time) and so the aim was to create a system that would at least match those capabilities.
+The Nintendo Entertainment System (NES) and Sega Master System (SMS) are two examples of 8bit systems that support tile based graphics. These systems were chosen as the "benchmark" against which the Agon Light's tile implementation was compared. Both systems were able to generate impressive graphics (for the time) and so the aim was to create a system that would at least match those capabilities. This has not been achieved (yet!), but remains a work-in-progress.
 
 | Specification | NES | SMS | Agon Light |
 |---|:-:|:-:|:-:|
