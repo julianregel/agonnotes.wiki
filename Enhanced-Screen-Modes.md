@@ -83,4 +83,4 @@ Selecting a double buffered screen mode will cause all writes to go to the back 
 
 This allows the programmer to issue a set of drawing commands to the back buffer and then swap the buffers at the time of their choosing. 
 
-[Side note: Why not VDU 23,0,194? This is currently being used in my VDP dev environment for other functionality that is not yet complete!]
+Side note: Why not VDU 23,0,194? This is currently being used in my VDP dev environment for [other functionality that is not yet complete!](https://github.com/julianregel/agonnotes/wiki/Tile-Layer)
