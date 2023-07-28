@@ -8,14 +8,6 @@ The 8bit computer and console systems of the 1980s generated their graphics in o
 
 As a result of the CPU and memory savings that character-based systems afforded, it became very common for early systems to support this approach to graphics. In doing so, it also facilitated many of the 2D game genres common of the era: platform games, shoot 'em ups, etc. Regardless of the actual technical implementation, the ability to describe the screen in terms of characters tiles is therefore useful for many type of games and applications.
 
-## Agon Light Graphics
-
-The Agon Light comprises of two subsystems: the CPU system, based on the eZ80, and the VDP system, based on the ESP32. Communication between the two systems is via a serial interface. While both subsystems are much faster than the 8bit systems of the 1980s, it still faces some of the same constraints: The serial link is not fast enough to allow the CPU to push graphics data by directly manipulating video memory, nor can it directly address it.
-
-This experiment creates a tile layer function within the VDP code running on the ESP32, which is controlled using a small set of commands from the eZ80, effectively bypassing the serial link bandwidth limitation.
-
-The Agon Light VDP uses a frame buffer to draw the screen. Multiple modes are supported, but for this experiment, a 320x240 resolution in 16 colours at 60Hz with double buffering was chosen. This gives a square pixel display in a higher resolution than traditional 8bit systems. Future plans are to increase the colour count to support all 64 colours, but this may need extra work to get it working with the limited RAM available to the ESP32.
-
 ## Influences
 
 The Nintendo Entertainment System (NES) and Sega Master System (SMS) are two examples of 8bit systems that support tile based graphics. These systems were chosen as the "benchmark" against which the Agon Light's tile implementation was compared. Both systems were able to generate impressive graphics (for the time) and so aim was to create a system that would at least match those capabilities.
@@ -35,7 +27,13 @@ Another influence was the graphics approach taken by the Atari Lynx, and later e
 
 More recently, the Spectrum Next computer enhances the original ZX Spectrum's "ULA" graphics with the addition of "Layer 2" (bitmap) and "Layer 3" (tilemap) options. These are largely independent from the regular display but can be displayed over or under the traditional Spectrum graphics.
 
+## Agon Light Graphics
 
+The Agon Light comprises of two subsystems: the CPU system, based on the eZ80, and the VDP system, based on the ESP32. Communication between the two systems is via a serial interface. While both subsystems are much faster than the 8bit systems of the 1980s, it still faces some of the same constraints: The serial link is not fast enough to allow the CPU to push graphics data by directly manipulating video memory, nor can it directly address it.
+
+This experiment creates a tile layer function within the VDP code running on the ESP32, which is controlled using a small set of commands from the eZ80, effectively bypassing the serial link bandwidth limitation.
+
+The Agon Light VDP uses a frame buffer to draw the screen. Multiple modes are supported, but for this experiment, a 320x240 resolution in 16 colours at 60Hz with double buffering was chosen. This gives a square pixel display in a higher resolution than traditional 8bit systems. Future plans are to increase the colour count to support all 64 colours, but this may need extra work to get it working with the limited RAM available to the ESP32.
 
 ## Tile Layer
 
