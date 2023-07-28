@@ -15,12 +15,12 @@ The Nintendo Entertainment System (NES) and Sega Master System (SMS) are two exa
 | Specification | NES | SMS | Agon Light |
 |---|:-:|:-:|:-:|
 | Tile Size | 8x8 | 8x8 | 8x8 |
-| Resolution | 256x240 | 256x240 | 320x240 |
+| Resolution | 256x240 (PAL) | 256x224 (PAL) | 320x240 |
 | Total Colours | 56 | 64 | 64
-| Colour Palettes for Tiles | 4 x 4 colour | 2 x 16 colour | 1 x 16 colour
+| Colour Palettes for Tiles | 4 x 4 colours | 2 x 16 colours | 1 x 16 colours
 | Colours per Tile | 3 + Transparent | 15 + Transparent | 16 + Transparent
 | Number of Tile Layers | 1 | 1 | 1 |
-| Number of Addressable Tiles | 512 | 512 | 256
+| Number of Addressable Tiles | 256 | 512 | 256
 | Tile Flip X/Y | No | Yes | No
 
 As the above illustrates, all three systems adopt a tile size of 8x8 pixels. The Agon Light runs at a higher resolution and provides a bigger colour palette and supports more colours per tile than the NES. The SMS palette is identical to the Agon Light (6bits) and can use up to 15 colours per tile. However, these can be chosen from one of two 16 colour tables. All three systems support a single tile layer.
